@@ -322,23 +322,6 @@ export class UsuarioValidator {
   }
 }
 
-export const validarDataPosterior = (dataInicial, dataPosterior, campoData, nomeCampo) => {
-  if (!dataInicial || !dataPosterior) return null
-
-  const dtInicial = new Date(dataInicial)
-  const dtPosterior = new Date(dataPosterior)
-
-  if (isNaN(dtInicial.getTime()) || isNaN(dtPosterior.getTime())) {
-    return `${nomeCampo} deve ser uma data válida`
-  }
-
-  if (dtPosterior <= dtInicial) {
-    return `${nomeCampo} deve ser posterior à data inicial`
-  }
-
-  return null
-}
-
 export class EmprestimoValidator {
   constructor() {
     this.errors = {}
